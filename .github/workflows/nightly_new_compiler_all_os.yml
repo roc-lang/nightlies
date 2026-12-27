@@ -1101,6 +1101,10 @@ jobs:
           The \`$ARCHIVE_PREFIX-source-*\` archives contain the roc-lang/roc source these binaries were built from. GitHub's own \"Source code\" assets below are just this workflow repo."
           fi
 
+          BODY="$BODY
+
+          See [Supported Systems](https://github.com/roc-lang/roc/blob/$SHA/docs/supported-systems.md) for the operating system versions and CPUs this compiler needs."
+
           if [ "$SAFE_COUNT" != 0 ]; then
             BODY="$BODY
 
