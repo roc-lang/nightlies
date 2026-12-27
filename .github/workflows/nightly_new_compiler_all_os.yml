@@ -1101,6 +1101,10 @@ jobs:
           The \`$ARCHIVE_PREFIX-source-*\` archives contain the roc-lang/roc source these binaries were built from. GitHub's own \"Source code\" assets below are just this workflow repo."
           fi
 
+          BODY="$BODY
+
+          See [Supported Systems](https://github.com/roc-lang/roc/blob/$SHA/docs/supported-systems.md) for the operating system versions and CPUs this compiler needs."
+
           if [ "$SAFE_COUNT" != 0 ]; then
             BODY="$BODY
 
@@ -1136,7 +1140,9 @@ jobs:
           if [ "$VERSIONED" = "true" ]; then KIND=release; else KIND=nightly; fi
           BODY="The compiler from [$TAG](https://github.com/$RELEASE_REPO/releases/tag/$TAG), built with Zig's ReleaseSafe mode instead of ReleaseFast. Safety checks such as bounds and integer overflow checks stay on. This protects against exploits: seemingly pure Roc code that tricks the compiler into emitting malicious effectful code. With the checks on, such a compiler bug panics instead of silently corrupting memory. It is slower than the regular $KIND.
 
-          \`roc version\` reports \`$TAG\`, so apps pinned to that $KIND work with this build unchanged. The source archives are attached to [$TAG](https://github.com/$RELEASE_REPO/releases/tag/$TAG)."
+          \`roc version\` reports \`$TAG\`, so apps pinned to that $KIND work with this build unchanged. The source archives are attached to [$TAG](https://github.com/$RELEASE_REPO/releases/tag/$TAG).
+
+          See [Supported Systems](https://github.com/roc-lang/roc/blob/$SHA/docs/supported-systems.md) for the operating system versions and CPUs this compiler needs."
 
           gh release create "$TAG-safe" safe-artifacts/*/* \
             -R "$GITHUB_REPOSITORY" \
